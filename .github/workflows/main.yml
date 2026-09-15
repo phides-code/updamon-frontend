@@ -19,7 +19,7 @@ jobs:
               run: |
                   touch .env
                   echo VITE_AWS_REGION=${{ secrets.AWS_REGION }} >> .env
-                  echo VITE_COMPUTERS_SERVICE_URL=${{ secrets.COMPUTERS_SERVICE_URL }} >> .env
+                  echo VITE_BACKEND_URL=${{ secrets.BACKEND_URL }} >> .env
 
             - name: Build
               run: npm run build

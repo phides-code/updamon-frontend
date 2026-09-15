@@ -1,30 +1,35 @@
+import QueryState from '../../components/QueryState';
 import ComputerListItem from './ComputerListItem';
 import { useGetComputersQuery } from './computersApiSlice';
 
 const ListComputers = () => {
-    const { data, isError, isLoading } = useGetComputersQuery();
-
-    if (isLoading) {
-        return <div>Loading...</div>;
-    }
-    if (isError) {
-        return <div>Error loading computers.</div>;
-    }
-
+    const { data, isError, isLoading, error } = useGetComputersQuery();
     const computers = data?.data ?? [];
-    if (computers.length === 0) {
-        return <div>No computers found.</div>;
-    }
 
     return (
-        <div>
-            <h1>Computers List</h1>
-            <ul>
-                {computers.map((computer) => (
-                    <ComputerListItem key={computer.id} computer={computer} />
-                ))}
-            </ul>
-        </div>
+        <QueryState
+            label='computers'
+            isLoading={isLoading}
+            isError={isError}
+            error={error}
+            apiError={data?.error}
+        >
+            {computers.length === 0 ? (
+                <div>No computers found.</div>
+            ) : (
+                <div>
+                    <h1>Computers</h1>
+                    <ul className='computer-list'>
+                        {computers.map((computer) => (
+                            <ComputerListItem
+                                key={computer.id}
+                                computer={computer}
+                            />
+                        ))}
+                    </ul>
+                </div>
+            )}
+        </QueryState>
     );
 };
 

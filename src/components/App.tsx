@@ -1,5 +1,3 @@
-import Computers from '../features/computers/Computers';
+import AppShell from './AppShell';
 
-export const App = () => {
-    return <Computers />;
-};
+export const App = () => <AppShell />;
