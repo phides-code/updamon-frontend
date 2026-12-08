@@ -7,12 +7,13 @@ const AppHeader = () => {
 
     return (
         <header className='app-header'>
+            <div className='bbs-brand'>UPDAMON // NODE 01</div>
             <nav>
-                <Link to='/'>Computers</Link>
+                <Link to='/'>[C] Computers</Link>
+                <button type='button' onClick={() => dispatch(clearAdminKey())}>
+                    Logoff
+                </button>
             </nav>
-            <button type='button' onClick={() => dispatch(clearAdminKey())}>
-                Clear admin key
-            </button>
         </header>
     );
 };

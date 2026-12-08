@@ -26,8 +26,9 @@ const ViewComputer = () => {
         >
             {computer ? (
                 <div>
-                    <BackLink to='/'>← Computers</BackLink>
+                    <BackLink to='/'>Host directory</BackLink>
                     <h1>{computer.hostname}</h1>
+                    <p className='section-label'>Node dossier</p>
                     <DetailList
                         rows={[
                             ['ID', computer.id],

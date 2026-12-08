@@ -34,31 +34,27 @@ const ViewSitrep = () => {
                 <div>
                     {computerId ? (
                         <BackLink to={`/${computerId}`}>
-                            ← {sitrep.hostname}
+                            {sitrep.hostname}
                         </BackLink>
                     ) : (
-                        <BackLink to='/'>← Computers</BackLink>
+                        <BackLink to='/'>Host directory</BackLink>
                     )}
-                    <h1>Sitrep · {sitrep.hostname}</h1>
-                    <p>{formatTimestamp(sitrep.createdOn)}</p>
+                    <h1>Sitrep // {sitrep.hostname}</h1>
+                    <p className='section-label'>
+                        {formatTimestamp(sitrep.createdOn)}
+                    </p>
                     <DetailList
                         rows={[
                             ['ID', sitrep.id],
                             ['Hostname', sitrep.hostname],
                             ['WAP', sitrep.wap],
-                            ['Free', <pre key='free'>{sitrep.free}</pre>],
-                            ['Who', <pre key='who'>{sitrep.who}</pre>],
-                            ['Last', <pre key='last'>{sitrep.last}</pre>],
-                            ['DF', <pre key='df'>{sitrep.df}</pre>],
-                            ['Apt log', <pre key='aptlog'>{sitrep.aptlog}</pre>],
-                            [
-                                'Tailscale',
-                                <pre key='tailscale'>{sitrep.tailscale}</pre>,
-                            ],
-                            [
-                                'Bluetooth',
-                                <pre key='bluetooth'>{sitrep.bluetooth}</pre>,
-                            ],
+                            ['Free', <pre>{sitrep.free}</pre>],
+                            ['Who', <pre>{sitrep.who}</pre>],
+                            ['Last', <pre>{sitrep.last}</pre>],
+                            ['DF', <pre>{sitrep.df}</pre>],
+                            ['Apt log', <pre>{sitrep.aptlog}</pre>],
+                            ['Tailscale', <pre>{sitrep.tailscale}</pre>],
+                            ['Bluetooth', <pre>{sitrep.bluetooth}</pre>],
                         ]}
                     />
                 </div>

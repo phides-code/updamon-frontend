@@ -15,15 +15,22 @@ const ListComputers = () => {
             apiError={data?.error}
         >
             {computers.length === 0 ? (
-                <div>No computers found.</div>
+                <div className='status-line'>No nodes online.</div>
             ) : (
                 <div>
-                    <h1>Computers</h1>
+                    <h1>Host Directory</h1>
+                    <p className='section-label'>
+                        Select a system // {computers.length} listed
+                    </p>
+                    <p className='bbs-rule'>
+                        ----------------------------------------
+                    </p>
                     <ul className='computer-list'>
-                        {computers.map((computer) => (
+                        {computers.map((computer, index) => (
                             <ComputerListItem
                                 key={computer.id}
                                 computer={computer}
+                                index={index + 1}
                             />
                         ))}
                     </ul>

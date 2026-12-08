@@ -18,7 +18,8 @@ const SitrepList = ({ hostname, computerId }: SitrepListProps) => {
 
     return (
         <section>
-            <h2>Sitreps</h2>
+            <h2>Situation Reports</h2>
+            <p className='section-label'>Latest traffic first</p>
             <QueryState
                 label='sitreps'
                 isLoading={isLoading || isFetching}
@@ -27,14 +28,15 @@ const SitrepList = ({ hostname, computerId }: SitrepListProps) => {
                 apiError={data?.error}
             >
                 {sitreps.length === 0 ? (
-                    <div>No sitreps for this host.</div>
+                    <div className='status-line'>No sitreps on file.</div>
                 ) : (
                     <ul className='sitrep-list'>
-                        {sitreps.map((sitrep) => (
+                        {sitreps.map((sitrep, index) => (
                             <SitrepListItem
                                 key={sitrep.id}
                                 sitrep={sitrep}
                                 computerId={computerId}
+                                index={index + 1}
                             />
                         ))}
                     </ul>
@@ -47,19 +49,23 @@ const SitrepList = ({ hostname, computerId }: SitrepListProps) => {
 const SitrepListItem = ({
     sitrep,
     computerId,
+    index,
 }: {
     sitrep: Sitrep;
     computerId: string;
+    index: number;
 }) => {
     const summary = formatSitrepSummary(sitrep);
 
     return (
         <li>
-            <Link
-                to={`/sitreps/${sitrep.id}`}
-                state={{ computerId }}
-            >
-                {formatTimestamp(sitrep.createdOn)}
+            <Link to={`/sitreps/${sitrep.id}`} state={{ computerId }}>
+                <strong>
+                    <span className='menu-index'>
+                        [{String(index).padStart(2, '0')}]
+                    </span>
+                    {formatTimestamp(sitrep.createdOn)}
+                </strong>
             </Link>
             {summary ? <span>{summary}</span> : null}
         </li>

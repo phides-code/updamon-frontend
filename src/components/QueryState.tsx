@@ -22,21 +22,30 @@ const QueryState = ({
     children,
 }: QueryStateProps) => {
     if (isLoading) {
-        return <div>Loading {label}…</div>;
+        return (
+            <div className='status-line'>
+                Retrieving {label}
+                <span aria-hidden='true'>…</span>
+            </div>
+        );
     }
     if (isError) {
         return (
-            <div>
-                Error loading {label}
+            <div className='status-line'>
+                Link failure loading {label}
                 {httpStatusSuffix(error)}.
             </div>
         );
     }
     if (apiError) {
-        return <div>Error: {apiError}</div>;
+        return <div className='status-line'>Error: {apiError}</div>;
     }
     if (notFound) {
-        return <div>{capitalize(label)} not found.</div>;
+        return (
+            <div className='status-line'>
+                {capitalize(label)} not found on this node.
+            </div>
+        );
     }
     return children;
 };

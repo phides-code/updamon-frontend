@@ -7,16 +7,21 @@ import AppHeader from './AppHeader';
 
 const AppShell = () => (
     <AdminKeyGate>
-        <BrowserRouter>
-            <AppHeader />
-            <main className='app-main'>
-                <Routes>
-                    <Route path='/' element={<ListComputers />} />
-                    <Route path='/sitreps/:sitrepId' element={<ViewSitrep />} />
-                    <Route path='/:computerId' element={<ViewComputer />} />
-                </Routes>
-            </main>
-        </BrowserRouter>
+        <div className='bbs-frame'>
+            <BrowserRouter>
+                <AppHeader />
+                <main className='app-main'>
+                    <Routes>
+                        <Route path='/' element={<ListComputers />} />
+                        <Route
+                            path='/sitreps/:sitrepId'
+                            element={<ViewSitrep />}
+                        />
+                        <Route path='/:computerId' element={<ViewComputer />} />
+                    </Routes>
+                </main>
+            </BrowserRouter>
+        </div>
     </AdminKeyGate>
 );
 
